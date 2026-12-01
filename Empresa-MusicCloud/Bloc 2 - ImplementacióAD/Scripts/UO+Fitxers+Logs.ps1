@@ -55,9 +55,14 @@ foreach ($fila in (Import-Csv $fitxer)) {
         return $ruta
     }
 
-    # Comprovar si l'OU ja existeix
-    if (Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction SilentlyContinue) {
+    function comprovar_ou($nom, $ruta) {    
+        $identitat = "OU=$nom,$ruta"
+
+        if (Get-ADOrganizationalUnit -Identity $identitat -ErrorAction SilentlyContinue) {
         registrar_log "WARN" "L'OU $nom ja existeix."
+        return $true
+        }
+        return $false
     }
     else {
         try {
