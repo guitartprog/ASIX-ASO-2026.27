@@ -21,7 +21,12 @@ function inicialitzar_logs {
 }
 
 
-function registrar_log($nivell, $missatge) {
+function registrar_log {
+    param(
+        $nivell,
+        $missatge
+    )
+    
     $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
     switch ($nivell) {
@@ -83,5 +88,15 @@ function processar_csv {
     }
 }
 
-registrar_log "INFO" "Final de l'execució"
 
+function executar_script {
+    inicialitzar_logs
+
+    if (-not (comprovar_fitxer)) {
+        return
+    }
+
+    processar_csv
+
+    registrar_log "INFO" "Final de l'execució"
+}
