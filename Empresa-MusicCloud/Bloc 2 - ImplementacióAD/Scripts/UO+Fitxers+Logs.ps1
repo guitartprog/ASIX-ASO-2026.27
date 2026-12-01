@@ -112,3 +112,5 @@ function executar_script {
 
     registrar_log "INFO" "Final de l'execució"
 }
+
+executar_script
