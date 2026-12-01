@@ -35,17 +35,11 @@ function registrar_log($nivell, $missatge) {
 function comprovar_fitxer {
     if (-not (Test-Path $fitxer)) {
         registrar_log "ERR" "No existeix el fitxer $fitxer"
-        exit
+        return $false
     }
     
     return $true
 }
-
-# Recorrem les OU del CSV
-foreach ($fila in (Import-Csv $fitxer)) {
-
-    $nom = $fila.UO
-    $ruta = $fila.RUTA
 
     function comprovar_ruta($ruta) {
         if (-not (Get-ADOrganizationalUnit -Identity $ruta -ErrorAction SilentlyContinue)) {
@@ -64,7 +58,7 @@ foreach ($fila in (Import-Csv $fitxer)) {
         }
         return $false
     }
-    
+
     function crear_ou($nom, $ruta) {
         try {
             New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
@@ -72,6 +66,19 @@ foreach ($fila in (Import-Csv $fitxer)) {
         }
         catch {
             registrar_log "ERR" "$_"
+        }
+    }
+
+function processar_csv {
+    foreach ($fila in (Import-Csv $fitxer)) {
+
+        $nom = $fila.UO
+        $ruta = $fila.RUTA
+
+        $ruta = comprovar_ruta $ruta
+
+        if (-not (comprovar_ou $nom $ruta)) {
+            crear_ou $nom $ruta
         }
     }
 }
