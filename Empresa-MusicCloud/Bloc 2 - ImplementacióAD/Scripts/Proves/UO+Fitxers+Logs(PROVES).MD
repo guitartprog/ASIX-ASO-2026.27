@@ -63,3 +63,21 @@ S'ha executat el script per comprovar que es crea correctament la carpeta dels l
 S'ha indicat una ruta d'un fitxer CSV que no existeix per comprovar el funcionament de `comprovar_fitxer`.
 
 Resultat: registrar un error i aturar l'execució del script.
+
+## 6. Prova amb una ruta d'OU inexistent
+
+S'ha indicat una ruta que no existeix a Active Directory per comprovar el funcionament de `comprovar_ruta`.
+
+Resultat: ha registart  un avís i ha utilitzat la ruta per defecte.
+
+## 7. Prova amb una OU que ja existeix
+
+S'ha intentat crear una OU que ja estava creada a Active Directory per comprovar el funcionament de `comprovar_ou`.
+
+Resultat: ha dedectat que l'OU ja existeix, ha regsitart un avís i ha evitat crear-la de nou.
+
+## 8. Prova de creació d'una OU nova
+
+S'ha afegit una OU nova al fitxer CSV per comprovar el funcionament de `crear_ou`.
+
+Resultat: s'ha creat correctament la U.O a A.D i ha registart el misatge INFOcrear correctament la unitat organitzativa a Active Directory i registrar el missatge INFO.
