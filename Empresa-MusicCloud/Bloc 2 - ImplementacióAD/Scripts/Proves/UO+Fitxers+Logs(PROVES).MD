@@ -58,3 +58,8 @@ S'ha executat el script per comprovar que es crea correctament la carpeta dels l
 - `crear_ou.warn`
 - `crear_ou.err`
 
+## 5. Prova amb un fitxer CSV inexistent
+
+S'ha indicat una ruta d'un fitxer CSV que no existeix per comprovar el funcionament de `comprovar_fitxer`.
+
+Resultat: registrar un error i aturar l'execució del script.
