@@ -64,7 +64,8 @@ foreach ($fila in (Import-Csv $fitxer)) {
         }
         return $false
     }
-    else {
+    
+    function crear_ou($nom, $ruta) {
         try {
             New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
             registrar_log "INFO" "OU $nom creada a $ruta"
