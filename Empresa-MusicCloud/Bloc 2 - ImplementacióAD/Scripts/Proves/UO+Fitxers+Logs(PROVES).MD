@@ -81,3 +81,7 @@ Resultat: ha dedectat que l'OU ja existeix, ha regsitart un avís i ha evitat cr
 S'ha afegit una OU nova al fitxer CSV per comprovar el funcionament de `crear_ou`.
 
 Resultat: s'ha creat correctament la U.O a A.D i ha registart el misatge INFOcrear correctament la unitat organitzativa a Active Directory i registrar el missatge INFO.
+
+## 9. Prova de l'execució completa
+
+Finalment, s'ha comprovat el funcionament de `executar_script`, que s'encarrega de cridar totes les funcions en l'ordre corresponent i registrar el final de l'execució.
