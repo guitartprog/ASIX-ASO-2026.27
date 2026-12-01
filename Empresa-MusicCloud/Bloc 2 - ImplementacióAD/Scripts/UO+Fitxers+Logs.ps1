@@ -30,7 +30,19 @@ function registrar_log {
     $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
     switch ($nivell) {
-        
+        "INFO" {
+            Write-Information "$data [INFO] $missatge" -InformationAction Continue
+            "$data [INFO] $missatge" | Out-File "$logs\crear_ou.log" -Append
+        }
+        "WARN" {
+            Write-Warning "$data [WARN] $missatge"
+            "$data [WARN] $missatge" | Out-File "$logs\crear_ou.warn" -Append
+        }
+
+        "ERR" {
+            Write-Error "$data [ERR] $missatge" -ErrorAction Continue
+            "$data [ERR] $missatge" | Out-File "$logs\crear_ou.err" -Append
+        }
     }
 }
 
