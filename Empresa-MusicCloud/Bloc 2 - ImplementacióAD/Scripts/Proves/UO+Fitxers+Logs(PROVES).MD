@@ -14,3 +14,27 @@ S'han creat les següents funcions:
 - `crear_ou`: crea una nova unitat organitzativa.
 - `processar_csv`: recorre les files del CSV i gestiona la creació de les OU.
 - `executar_script`: coordina l'execució de totes les funcions.
+
+## 2. Modificació dels paràmetres de les funcions
+
+Cuan vaig parlar amb en miquel me va demanar de canviar la manera de declarar els paràmetres de les funcions.
+
+Inicialment, s'utilitzava aquesta estructura:
+
+```powershell
+function registrar_log($nivell, $missatge)
+```
+
+S'ha substituït per l'estructura `param()`:
+
+```powershell
+function registrar_log {
+    param(
+        $nivell,
+        $missatge
+    )
+}
+```
+
+Aquest canvi s'ha aplicat a totes les funcions que reben paràmetres.
+
