@@ -26,7 +26,7 @@ function registrar_log {
         $nivell,
         $missatge
     )
-    
+
     $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
     switch ($nivell) {
@@ -46,7 +46,11 @@ function comprovar_fitxer {
     return $true
 }
 
-    function comprovar_ruta($ruta) {
+    function comprovar_ruta {
+        param(
+            $ruta
+        )
+        
         if (-not (Get-ADOrganizationalUnit -Identity $ruta -ErrorAction SilentlyContinue)) {
             registrar_log "WARN" "La ruta $ruta no existeix. S'utilitza la ruta per defecte."
             $ruta = $ruta_per_defecte
