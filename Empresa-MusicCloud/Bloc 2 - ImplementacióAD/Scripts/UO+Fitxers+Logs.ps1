@@ -31,10 +31,14 @@ function registrar_log($nivell, $missatge) {
     }
 }
 
-# Comprovar que existeix el CSV
-if (-not (Test-Path $fitxer)) {
-    registrar_log "ERR" "No existeix el fitxer $fitxer"
-    exit
+
+function comprovar_fitxer {
+    if (-not (Test-Path $fitxer)) {
+        registrar_log "ERR" "No existeix el fitxer $fitxer"
+        exit
+    }
+    
+    return $true
 }
 
 # Recorrem les OU del CSV
