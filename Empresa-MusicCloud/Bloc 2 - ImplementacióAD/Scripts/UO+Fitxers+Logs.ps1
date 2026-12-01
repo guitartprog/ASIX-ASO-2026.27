@@ -47,10 +47,12 @@ foreach ($fila in (Import-Csv $fitxer)) {
     $nom = $fila.UO
     $ruta = $fila.RUTA
 
-    # Comprovar la ruta
-    if (-not (Get-ADOrganizationalUnit -Identity $ruta -ErrorAction SilentlyContinue)) {
-        registrar_log "WARN" "La ruta $ruta no existeix. S'utilitza la ruta per defecte."
-        $ruta = $ruta_per_defecte
+    function comprovar_ruta($ruta) {
+        if (-not (Get-ADOrganizationalUnit -Identity $ruta -ErrorAction SilentlyContinue)) {
+            registrar_log "WARN" "La ruta $ruta no existeix. S'utilitza la ruta per defecte."
+            $ruta = $ruta_per_defecte
+        }
+        return $ruta
     }
 
     # Comprovar si l'OU ja existeix
