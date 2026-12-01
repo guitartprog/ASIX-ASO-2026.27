@@ -38,3 +38,15 @@ function registrar_log {
 
 Aquest canvi s'ha aplicat a totes les funcions que reben paràmetres.
 
+
+## 3. Modificació del registre de missatges
+
+S'ha revisat la funció `registrar_log` seguint les indicacions den miquel per utilitzar els comandaments propis de PowerShell per mostrar els diferents nivells de missatges:
+
+- `Write-Information` per als missatges INFO.
+- `Write-Warning` per als missatges WARN.
+- `Write-Error` per als missatges ERR.
+
+S'ha mantingut també l'escriptura dels missatges als fitxers de logs corresponents.
+
+
