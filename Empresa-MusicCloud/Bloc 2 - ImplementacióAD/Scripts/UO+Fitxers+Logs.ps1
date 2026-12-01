@@ -72,7 +72,11 @@ function comprovar_fitxer {
         return $false
     }
 
-    function crear_ou($nom, $ruta) {
+    function crear_ou {
+        param(
+            $nom,
+            $ruta
+        )
         try {
             New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
             registrar_log "INFO" "OU $nom creada a $ruta"
