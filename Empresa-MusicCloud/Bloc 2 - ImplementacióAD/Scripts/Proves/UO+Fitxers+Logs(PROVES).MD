@@ -50,3 +50,11 @@ S'ha revisat la funció `registrar_log` seguint les indicacions den miquel per u
 S'ha mantingut també l'escriptura dels missatges als fitxers de logs corresponents.
 
 
+## 4. Prova de creació dels fitxers de logs
+
+S'ha executat el script per comprovar que es crea correctament la carpeta dels logs i els tres fitxers:
+
+- `crear_ou.log`
+- `crear_ou.warn`
+- `crear_ou.err`
+
