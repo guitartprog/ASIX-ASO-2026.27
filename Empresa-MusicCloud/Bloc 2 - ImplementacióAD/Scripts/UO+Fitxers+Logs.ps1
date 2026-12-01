@@ -20,7 +20,7 @@ function inicialitzar_logs {
     }
 }
 
-# Funcio per registrar missatges
+
 function registrar_log($nivell, $missatge) {
     $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
