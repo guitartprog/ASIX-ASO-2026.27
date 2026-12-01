@@ -50,7 +50,7 @@ function comprovar_fitxer {
         param(
             $ruta
         )
-        
+
         if (-not (Get-ADOrganizationalUnit -Identity $ruta -ErrorAction SilentlyContinue)) {
             registrar_log "WARN" "La ruta $ruta no existeix. S'utilitza la ruta per defecte."
             $ruta = $ruta_per_defecte
@@ -58,7 +58,11 @@ function comprovar_fitxer {
         return $ruta
     }
 
-    function comprovar_ou($nom, $ruta) {    
+    function comprovar_ou {  
+        param(
+            $nom,
+            $ruta
+        )  
         $identitat = "OU=$nom,$ruta"
 
         if (Get-ADOrganizationalUnit -Identity $identitat -ErrorAction SilentlyContinue) {
