@@ -8,13 +8,15 @@ Import-Module ActiveDirectory
 $logs = "C:\Users\Administrador\Scripts\Logs\crear_ou_multiples_fitxer"
 $ruta_per_defecte = "OU=UO_MusicCloud,DC=musiccloud,DC=local"
 
-# Crear carpeta i fitxers de logs
-New-Item -ItemType Directory -Path $logs -Force | Out-Null
+function inicialitzar_logs {
+    New-Item -ItemType Directory -Path $logs -Force | Out-Null
 
-foreach ($ext in @("log", "warn", "err")) {
-    $fitxer_log = Join-Path $logs "crear_ou.$ext"
-    if (-not (Test-Path $fitxer_log)) {
-        New-Item -ItemType File -Path $fitxer_log | Out-Null
+    foreach ($ext in @("log", "warn", "err")) {
+        $fitxer_log = Join-Path $logs "crear_ou.$ext"
+
+        if (-not (Test-Path $fitxer_log)) {
+            New-Item -ItemType File -Path $fitxer_log | Out-Null
+        }
     }
 }
 
