@@ -5,7 +5,7 @@ param(
 
 Import-Module ActiveDirectory
 
-$logs = "C:\Users\Administrador\Scripts\Logs\crear_ou_multiples_fitxer"
+$logs = "Logs\crear_ou_multiples_fitxer"
 $ruta_per_defecte = "OU=UO_MusicCloud,DC=musiccloud,DC=local"
 
 function inicialitzar_logs {
