@@ -49,7 +49,7 @@ function comprovar_ruta {
     param (
         $ruta
     )
-    if (-not (Get-ADOrganizationalUnit -Identity $ruta -ErrorAction SilentlyContinuee)) {
+    if (-not (Get-ADOrganizationalUnit -Identity $ruta -ErrorAction SilentlyContinue)) {
         registrar_log "WARN" "La ruta $ruta no existeix. S'utilitzara la ruta per defecte."
         $ruta = $ruta_grups
     }
