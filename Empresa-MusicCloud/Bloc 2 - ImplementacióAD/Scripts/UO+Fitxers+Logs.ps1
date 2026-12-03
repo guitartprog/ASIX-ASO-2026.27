@@ -1,6 +1,6 @@
 
 param(
-    [string]$fitxer = "C:\Users\Administrador\Scripts\Dades\uo_a_crear.csv"
+    [string]$fitxer = "Dades\uo_a_crear.csv"
 )
 
 Import-Module ActiveDirectory
