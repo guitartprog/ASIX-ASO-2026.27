@@ -62,23 +62,16 @@ function comprovar_grup ($nom){
 }
 
 
-# Creem els grups
-foreach ($linia in $dades) {
-    $nom = $linia.GRUP
-    $ruta = $linia.RUTA
-
-   
-    
-    else {
-        try {
-            New-ADGroup -Name $nom -GroupScope Global -GroupCategory Security -Path $ruta -ErrorAction Stop
-            registrar_log "INFO" "Grup $nom creat correctament."
+function crear_grup ($nom, $ruta) {
+    try {
+        New-ADGroup -Name $nom -GroupScope Global -GroupCategory Security -Path $ruta -ErrorAction Stop
+        registrar_log "INFO" "Grup $nom creat correctament."
         }
-        catch {
-            registrar_log "ERR" "No s'ha pogut crear el grup $nom. $_"
+    catch {
+        registrar_log "ERR" "No s'ha pogut crear el grup $nom. $_"
         }
-    }
 }
+
 
 # Afegim els membres als grups
 foreach ($linia in $dades) {
