@@ -75,12 +75,23 @@ function comprovar_fitxer {
         )  
         $identitat = "OU=$nom,$ruta"
 
-        if (Get-ADOrganizationalUnit -Identity $identitat -ErrorAction SilentlyContinue) {
-        registrar_log "WARN" "L'OU $nom ja existeix."
-        return $true
+        try {
+            Get-ADOrganizationalUnit -Identity $identitat -ErrorAction Stop | Out-Null
+            registrar_log "WARN" "L'OU $nom ja existeix."
+            return $true
         }
-        return $false
+
+        catch {
+            if ($_.Exception -is [Microsoft.ActiveDirectory.Management.ADIdentityNotFoundException]) {
+                return $false
+            }
+            else {
+                registrar_log "ERR" "Error comprovant l'OU $nom : $_"
+                return $true
+            }
+        }
     }
+    
 
     function crear_ou {
         param(
