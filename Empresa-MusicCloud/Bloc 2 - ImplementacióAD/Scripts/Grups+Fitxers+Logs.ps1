@@ -47,16 +47,16 @@ function comprovar_fitxer {
 
 $dades = Import-Csv $fitxer
 
-function comrpovar_ruta {
+function comprovar_ruta_ruta {
     param (
         $ruta
     )
-    if (-not (Get-ADOrganizationalUnit -Identity $ruta - ErrorAction SilentContinue)) {
-        registar_log "WARN" "La ruta $ruta no existeix. S'utilitzara la ruta per defecte."
+    if (-not (Get-ADOrganizationalUnit -Identity $ruta -ErrorAction SilentlyContinuee)) {
+        registrar_log "WARN" "La ruta $ruta no existeix. S'utilitzara la ruta per defecte."
         $ruta = $ruta_grups
     }
 
-    reeturn $ruta
+    return $ruta
 
 }
 
@@ -107,7 +107,7 @@ function processar_grups {
 }
 
         
-function afeigir__membres {
+function afeigir_membres {
     param (
         $dades
     )
@@ -127,7 +127,7 @@ function afeigir__membres {
 }        
       
 function executar_script {
-    iniciarlitzar_logs
+    inicialitzar_logs
 
     if (-not (comprovar_fitxer)) {
         return
