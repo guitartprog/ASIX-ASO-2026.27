@@ -9,7 +9,7 @@ $ruta_grups = "OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local"
 $logs = "Logs\crear_grups"
 
 function inicialitzar_logs {
-    
+
     New-Item -ItemType Directory -Path $logs -Force | Out-Null
     foreach ($ext in @("log", "warn", "err")) {
         $fitxer_log = "$logs\crear_grups.$ext"
@@ -30,11 +30,13 @@ function registrar_log($nivell, $missatge) {
     }
 }
 
-# Comprovem que existeix el CSV
-if (-not (Test-Path $fitxer)) {
-    registrar_log "ERR" "No existeix el fitxer $fitxer"
-    exit
+function comprovar_fitxer {
+    if (-not (Test-Path $fitxer)) {
+        registrar_log "ERR" "No existeix el fitxer $fitxer"
+        return $false
+    }
 }
+
 
 $dades = Import-Csv $fitxer
 
