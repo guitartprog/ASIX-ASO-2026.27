@@ -73,9 +73,19 @@ function crear_grup ($nom, $ruta) {
 }
 
 
-# Afegim els membres als grups
-foreach ($linia in $dades) {
-    if ($linia.MEMBRE) {
+function processar_grups ($dades) {
+    foreach ($linea in $dades) {
+        $nom = $linea.GRUP
+        $ruta = $linea.RUTA
+
+        $ruta = comprovar_ruta $ruta
+
+        if (-not (comprovar_grup $nom)) {
+            crear_grup $nom $ruta
+        }
+    }
+}
+
         try {
             Add-ADGroupMember -Identity $linia.MEMBRE -Members $linia.GRUP -ErrorAction Stop
             registrar_log "INFO" "S'ha afegit $($linia.GRUP) com a membre de $($linia.MEMBRE)."
@@ -83,7 +93,6 @@ foreach ($linia in $dades) {
         catch {
             registrar_log "ERR" "No s'ha pogut afegir $($linia.GRUP) a $($linia.MEMBRE). $_"
         }
-    }
-}
+
 
 registrar_log "INFO" "Final de l'execució."
