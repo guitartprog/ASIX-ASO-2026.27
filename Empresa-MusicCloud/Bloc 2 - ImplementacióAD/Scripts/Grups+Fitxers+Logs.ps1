@@ -45,8 +45,6 @@ function comprovar_fitxer {
 
 
 
-$dades = Import-Csv $fitxer
-
 function comprovar_ruta_ruta {
     param (
         $ruta
