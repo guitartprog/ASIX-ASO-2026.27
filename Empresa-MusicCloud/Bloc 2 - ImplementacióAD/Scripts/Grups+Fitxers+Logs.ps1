@@ -35,6 +35,7 @@ function comprovar_fitxer {
         registrar_log "ERR" "No existeix el fitxer $fitxer"
         return $false
     }
+    return $true
 }
 
 
