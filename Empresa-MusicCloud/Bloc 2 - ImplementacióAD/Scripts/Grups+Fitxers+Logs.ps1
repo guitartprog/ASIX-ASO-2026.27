@@ -20,7 +20,12 @@ function inicialitzar_logs {
 }
 
 
-function registrar_log($nivell, $missatge) {
+function registrar_log {
+    param (
+        $nivell,
+        $missatge
+    )
+
     $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
     switch ($nivell) {
@@ -42,7 +47,10 @@ function comprovar_fitxer {
 
 $dades = Import-Csv $fitxer
 
-function comrpovar_ruta ($ruta){
+function comrpovar_ruta {
+    param (
+        $ruta
+    )
     if (-not (Get-ADOrganizationalUnit -Identity $ruta - ErrorAction SilentContinue)) {
         registar_log "WARN" "La ruta $ruta no existeix. S'utilitzara la ruta per defecte."
         $ruta = $ruta_grups
@@ -52,7 +60,11 @@ function comrpovar_ruta ($ruta){
 
 }
 
-function comprovar_grup ($nom){
+function comprovar_grup {
+    param (
+        $nom
+    )
+
     if (Get-ADGroup -Filter "Name -eq '$nom'" -ErrorAction SilentlyContinue) {
         registrar_log "WARN" "El grup $nom ja existeix."
         return $true
@@ -62,7 +74,12 @@ function comprovar_grup ($nom){
 }
 
 
-function crear_grup ($nom, $ruta) {
+function crear_grup {
+    param (
+        $nom,
+        $ruta
+    )
+
     try {
         New-ADGroup -Name $nom -GroupScope Global -GroupCategory Security -Path $ruta -ErrorAction Stop
         registrar_log "INFO" "Grup $nom creat correctament."
@@ -73,7 +90,10 @@ function crear_grup ($nom, $ruta) {
 }
 
 
-function processar_grups ($dades) {
+function processar_grups {
+    param (
+        $dades
+    )
     foreach ($linea in $dades) {
         $nom = $linea.GRUP
         $ruta = $linea.RUTA
@@ -87,7 +107,10 @@ function processar_grups ($dades) {
 }
 
         
-function afeigir__membres ($dades){
+function afeigir__membres {
+    param (
+        $dades
+    )
     foreach ($linea in $dades) {
         if ($linea.MEMBRE) {
             TRY {
