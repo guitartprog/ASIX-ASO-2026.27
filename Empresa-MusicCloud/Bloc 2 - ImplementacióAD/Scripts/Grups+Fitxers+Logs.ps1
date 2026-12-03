@@ -52,15 +52,23 @@ function comrpovar_ruta ($ruta){
 
 }
 
+function comprovar_grup ($nom){
+    if (Get-ADGroup -Filter "Name -eq '$nom'" -ErrorAction SilentlyContinue) {
+        registrar_log "WARN" "El grup $nom ja existeix."
+        return $true
+    }
+
+    return $false
+}
+
+
 # Creem els grups
 foreach ($linia in $dades) {
     $nom = $linia.GRUP
     $ruta = $linia.RUTA
 
    
-    if (Get-ADGroup -Filter "Name -eq '$nom'" -ErrorAction SilentlyContinue) {
-        registrar_log "WARN" "El grup $nom ja existeix."
-    }
+    
     else {
         try {
             New-ADGroup -Name $nom -GroupScope Global -GroupCategory Security -Path $ruta -ErrorAction Stop
