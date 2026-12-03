@@ -86,13 +86,23 @@ function processar_grups ($dades) {
     }
 }
 
-        try {
-            Add-ADGroupMember -Identity $linia.MEMBRE -Members $linia.GRUP -ErrorAction Stop
-            registrar_log "INFO" "S'ha afegit $($linia.GRUP) com a membre de $($linia.MEMBRE)."
+        
+function afeigir__membres ($dades){
+    foreach ($linea in $dades) {
+        if ($linea.MEMBRE) {
+            TRY {
+                ADD-ADGROUPmember -IDENTITY $linea.MEMBRE -MEMBERS $linea.GRUP -ERRORACTION stop
+                 registrar_log "INFO" "S'ha afegit $($linia.GRUP) com a membre de $($linia.MEMBRE)."
+            }
+        
+            catch {
+                registrar_log "ERR" "No s'ha pogut afegir $($linia.GRUP) a $($linia.MEMBRE). $_"
+            }
         }
-        catch {
-            registrar_log "ERR" "No s'ha pogut afegir $($linia.GRUP) a $($linia.MEMBRE). $_"
-        }
+    }
+
+}        
+      
 
 
 registrar_log "INFO" "Final de l'execució."
