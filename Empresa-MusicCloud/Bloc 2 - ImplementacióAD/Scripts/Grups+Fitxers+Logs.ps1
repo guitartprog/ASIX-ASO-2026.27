@@ -6,7 +6,7 @@ param(
 Import-Module ActiveDirectory
 
 $ruta_grups = "OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local"
-$logs = "C:\Users\Administrator\Scripts\Logs\crear_grups"
+$logs = "Logs\crear_grups"
 
 # Creem la carpeta i els fitxers de logs
 New-Item -ItemType Directory -Path $logs -Force | Out-Null
