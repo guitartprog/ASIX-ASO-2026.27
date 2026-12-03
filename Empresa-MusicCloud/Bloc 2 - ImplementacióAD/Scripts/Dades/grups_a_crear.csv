@@ -1,5 +1,14 @@
 GRUP,RUTA,MEMBRE
+GG_Direccio,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
 GG_Administracio,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
+GG_Administracio_Responsable,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
 GG_SuportTecnic,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
-GG_Projecte,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
-GG_Administracio,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
+GG_SuportTecnic_Responsable,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
+GG_ProduccioMusical,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
+GG_ProduccioMusical_Responsable,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
+GG_Informatica,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
+GG_Externs,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
+GG_Projecte_CampanyaEstiu,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,
+GG_Administracio,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,GG_Administracio_Responsable
+GG_SuportTecnic,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,GG_SuportTecnic_Responsable
+GG_ProduccioMusical,OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local,GG_ProduccioMusical_Responsable
