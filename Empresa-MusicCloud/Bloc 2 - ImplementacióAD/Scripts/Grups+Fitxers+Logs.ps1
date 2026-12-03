@@ -103,6 +103,18 @@ function afeigir__membres ($dades){
 
 }        
       
+function executar_script {
+    iniciarlitzar_logs
 
+    if (-not (comprovar_fitxer)) {
+        return
+    }
 
-registrar_log "INFO" "Final de l'execució."
+    $dades = Import-Csv $fitxer
+
+    processar_grups $dades
+    afeigir_membres $dades
+    registrar_log "INFO" "Final de l'execució."
+
+}
+
