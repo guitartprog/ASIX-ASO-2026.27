@@ -64,6 +64,14 @@ S'ha indicat una ruta d'un fitxer CSV que no existeix per comprovar el funcionam
 
 Resultat: registrar un error i aturar l'execució del script.
 
+## 6.Error en la comprobació de les OU
+
+Durant les proves, Get-ADOrganizationalUnit mostrava errors a la consola quan intentava comprovar OU que encara no existien, peor el script les creava correctament.
+
+S'ha modificat la funció comprovar_ou amb un bloc try-catch per gestionar aquests errors i evitar que es mostrin a la consola.
+
+Resultat: el script funciona correctament, crea les OU que falten i detecta les que ja existeixen sense mostrar errors innecessaris. 
+
 ## 6. Prova amb una ruta d'OU inexistent
 
 S'ha indicat una ruta que no existeix a Active Directory per comprovar el funcionament de `comprovar_ruta`.
