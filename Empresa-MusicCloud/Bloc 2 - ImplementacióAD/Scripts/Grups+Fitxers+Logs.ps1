@@ -39,18 +39,25 @@ function comprovar_fitxer {
 }
 
 
+
 $dades = Import-Csv $fitxer
+
+function comrpovar_ruta ($ruta){
+    if (-not (Get-ADOrganizationalUnit -Identity $ruta - ErrorAction SilentContinue)) {
+        registar_log "WARN" "La ruta $ruta no existeix. S'utilitzara la ruta per defecte."
+        $ruta = $ruta_grups
+    }
+
+    reeturn $ruta
+
+}
 
 # Creem els grups
 foreach ($linia in $dades) {
     $nom = $linia.GRUP
     $ruta = $linia.RUTA
 
-    if (-not (Get-ADOrganizationalUnit -Identity $ruta -ErrorAction SilentlyContinue)) {
-        registrar_log "WARN" "La ruta $ruta no existeix. S'utilitza la ruta per defecte."
-        $ruta = $ruta_grups
-    }
-
+   
     if (Get-ADGroup -Filter "Name -eq '$nom'" -ErrorAction SilentlyContinue) {
         registrar_log "WARN" "El grup $nom ja existeix."
     }
