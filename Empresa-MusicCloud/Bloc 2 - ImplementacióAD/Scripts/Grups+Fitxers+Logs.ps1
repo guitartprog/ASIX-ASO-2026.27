@@ -118,3 +118,6 @@ function executar_script {
 
 }
 
+executar_script
+
+        
