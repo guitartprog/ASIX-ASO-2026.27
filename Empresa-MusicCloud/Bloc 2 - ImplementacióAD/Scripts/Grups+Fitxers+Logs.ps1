@@ -8,15 +8,17 @@ Import-Module ActiveDirectory
 $ruta_grups = "OU=UO_Grups,OU=UO_MusicCloud,DC=musiccloud,DC=local"
 $logs = "Logs\crear_grups"
 
-# Creem la carpeta i els fitxers de logs
-New-Item -ItemType Directory -Path $logs -Force | Out-Null
-
-foreach ($ext in @("log", "warn", "err")) {
-    $fitxer_log = "$logs\crear_grups.$ext"
-    if (-not (Test-Path $fitxer_log)) {
-        New-Item -ItemType File -Path $fitxer_log | Out-Null
+function inicialitzar_logs {
+    
+    New-Item -ItemType Directory -Path $logs -Force | Out-Null
+    foreach ($ext in @("log", "warn", "err")) {
+        $fitxer_log = "$logs\crear_grups.$ext"
+        if (-not (Test-Path $fitxer_log)) {
+            New-Item -ItemType File -Path $fitxer_log | Out-Null
+        }
     }
 }
+
 
 function registrar_log($nivell, $missatge) {
     $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
