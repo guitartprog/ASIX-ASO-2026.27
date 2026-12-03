@@ -45,7 +45,7 @@ function comprovar_fitxer {
 
 
 
-function comprovar_ruta_ruta {
+function comprovar_ruta {
     param (
         $ruta
     )
