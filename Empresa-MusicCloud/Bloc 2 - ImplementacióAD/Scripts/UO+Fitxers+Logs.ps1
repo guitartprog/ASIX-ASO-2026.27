@@ -61,7 +61,7 @@ function comprovar_fitxer {
             $ruta
         )
 
-        if (-not (Get-ADOrganizationalUnit -Identity $ruta -ErrorAction SilentlyContinue)) {
+        if (-not (Get-ADObject -Identity $ruta -ErrorAction SilentlyContinue)) {
             registrar_log "WARN" "La ruta $ruta no existeix. S'utilitza la ruta per defecte."
             $ruta = $ruta_per_defecte
         }
