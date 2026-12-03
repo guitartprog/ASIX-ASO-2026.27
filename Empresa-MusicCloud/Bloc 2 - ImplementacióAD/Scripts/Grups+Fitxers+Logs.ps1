@@ -137,7 +137,7 @@ function executar_script {
 
     processar_grups $dades
     afeigir_membres $dades
-    registrar_log "INFO" "Final de l'execució."
+    registrar_log "INFO" "Final de l'execucio."
 
 }
 
