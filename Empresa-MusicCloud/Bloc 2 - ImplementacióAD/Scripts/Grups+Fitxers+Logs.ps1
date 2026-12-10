@@ -122,7 +122,8 @@ function afegir_membres {
             }
         }
     }
-}       
+}
+#       
       
 function executar_script {
     inicialitzar_logs
