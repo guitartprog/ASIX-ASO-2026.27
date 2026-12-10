@@ -21,7 +21,7 @@ function inicialitzar_logs {
 
 
 function registrar_log {
-    param (
+    param(
         $nivell,
         $missatge
     )
@@ -29,9 +29,18 @@ function registrar_log {
     $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
     switch ($nivell) {
-        "INFO" { "$data [INFO] $missatge" | Out-File "$logs\crear_grups.log" -Append }
-        "WARN" { "$data [WARN] $missatge" | Out-File "$logs\crear_grups.warn" -Append }
-        "ERR"  { "$data [ERR] $missatge" | Out-File "$logs\crear_grups.err" -Append }
+        "INFO" {
+            Write-Information "$data [INFO] $missatge" -InformationAction Continue
+            "$data [INFO] $missatge" | Out-File "$logs\crear_grups.log" -Append
+        }
+        "WARN" {
+            Write-Warning "$data [WARN] $missatge"
+            "$data [WARN] $missatge" | Out-File "$logs\crear_grups.warn" -Append
+        }
+        "ERR" {
+            Write-Error "$data [ERR] $missatge" -ErrorAction Continue
+            "$data [ERR] $missatge" | Out-File "$logs\crear_grups.err" -Append
+        }
     }
 }
 
