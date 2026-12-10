@@ -64,7 +64,8 @@ function comprovar_grup {
     )
 
     if (Get-ADGroup -Filter "Name -eq '$nom'" -ErrorAction SilentlyContinue) {
-        registrar_log "WARN" "El grup $nom ja existeix."
+        Write-Warning "El grup $nom ja existeix."
+        "$data [WARN] El grup $nom ja existeix." | Out-File "$logs\crear_grups.warn" -Append
         return $true
     }
 
