@@ -78,26 +78,16 @@ function comprovar_grup {
     return $false
 }
 
-
 function crear_grup {
-    param (
-        $nom,
-        $ruta
-    )
+    param($nom, $ruta)
 
     try {
         New-ADGroup -Name $nom -GroupScope Global -GroupCategory Security -Path $ruta -ErrorAction Stop
-
-        $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-        Write-Host "Grup $nom creat correctament."
-        "$data [INFO] Grup $nom creat correctament." | Out-File "$logs\crear_grups.log" -Append
-        }
+        registrar_log "INFO" "Grup $nom creat correctament."
+    }
     catch {
-        $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-        Write-Error "No s'ha pogut crear el grup $nom. $_"
-        "$data [ERR] No s'ha pogut crear el grup $nom. $_" | Out-File "$logs\crear_grups.err" -Append        
-        
-            }
+        registrar_log "ERR" "No s'ha pogut crear el grup $nom. $_"
+    }
 }
 
 
