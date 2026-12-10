@@ -108,24 +108,21 @@ function processar_grups {
 }
 
         
-function afeigir_membres {
-    param (
-        $dades
-    )
+function afegir_membres {
+    param($dades)
+
     foreach ($linea in $dades) {
         if ($linea.MEMBRE) {
-            TRY {
-                ADD-ADGROUPmember -IDENTITY $linea.MEMBRE -MEMBERS $linea.GRUP -ERRORACTION stop
-                 registrar_log "INFO" "S'ha afegit $($linia.GRUP) com a membre de $($linia.MEMBRE)."
+            try {
+                Add-ADGroupMember -Identity $linea.MEMBRE -Members $linea.GRUP -ErrorAction Stop
+                registrar_log "INFO" "S'ha afegit $($linea.GRUP) com a membre de $($linea.MEMBRE)."
             }
-        
             catch {
-                registrar_log "ERR" "No s'ha pogut afegir $($linia.GRUP) a $($linia.MEMBRE). $_"
+                registrar_log "ERR" "No s'ha pogut afegir $($linea.GRUP) a $($linea.MEMBRE). $_"
             }
         }
     }
-
-}        
+}       
       
 function executar_script {
     inicialitzar_logs
