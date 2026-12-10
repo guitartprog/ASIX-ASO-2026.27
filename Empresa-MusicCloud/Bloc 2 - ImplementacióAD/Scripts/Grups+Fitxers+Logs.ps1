@@ -68,13 +68,10 @@ function comprovar_ruta {
 }
 
 function comprovar_grup {
-    param (
-        $nom
-    )
+    param($nom)
 
     if (Get-ADGroup -Filter "Name -eq '$nom'" -ErrorAction SilentlyContinue) {
-        Write-Warning "El grup $nom ja existeix."
-        "$data [WARN] El grup $nom ja existeix." | Out-File "$logs\crear_grups.warn" -Append
+        registrar_log "WARN" "El grup $nom ja existeix."
         return $true
     }
 
