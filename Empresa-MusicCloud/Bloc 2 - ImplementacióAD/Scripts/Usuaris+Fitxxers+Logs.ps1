@@ -13,3 +13,7 @@ function inicialitzar_logs {
 function registrar_log {
 
 }
+
+function comprovar_fitxer {
+    
+}
