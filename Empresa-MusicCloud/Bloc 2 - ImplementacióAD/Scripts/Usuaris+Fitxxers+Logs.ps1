@@ -6,3 +6,10 @@ Import-Module ActiveDirectory
 
 $logs = "Logs\usuaris"
 
+function inicialitzar_logs {
+
+}
+
+function registrar_log {
+
+}
