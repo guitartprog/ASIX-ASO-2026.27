@@ -7,6 +7,12 @@ Import-Module ActiveDirectory
 $ruta_usuaris = "CN=Users,DC=musiccloud,DC=local"
 $logs = "Logs\usuaris"
 
+
+function comprovar_ruta{
+    
+}
+
+
 function comprovar_usuari {
     param(
         $nom
