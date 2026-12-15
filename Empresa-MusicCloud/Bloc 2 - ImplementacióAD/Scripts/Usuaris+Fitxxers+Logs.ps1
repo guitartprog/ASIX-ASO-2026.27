@@ -8,7 +8,15 @@ $ruta_usuaris = "CN=Users,DC=musiccloud,DC=local"
 $logs = "Logs\usuaris"
 
 function comprovar_usuari {
-    
+    param(
+        $nom
+    )
+
+    if (Get-ADUser -Filter "Name -eq '$nom'" -ErrorAction SilentlyContinue) {
+        return $true
+    }
+
+    return $false
 }
 
 function crear_usuari {
