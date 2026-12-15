@@ -34,7 +34,10 @@ function processar_csv {
         $nom = $fila.NOM
         $ruta = $fila.RUTA
 
-        crear_usuari $nom $ruta
+        if (-not (comprovar_usuari $nom)) {
+            crear_usuari $nom $ruta
+        }
+
     }
 }
 
