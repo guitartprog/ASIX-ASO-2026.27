@@ -7,6 +7,11 @@ Import-Module ActiveDirectory
 $ruta_usuaris = "CN=Users,DC=musiccloud,DC=local"
 $logs = "Logs\usuaris"
 
-function crear_usuaris {
-    
+function crear_usuari {
+    param(
+        $nom,
+        $ruta
+    )
+
+    New-ADUser -Name $nom -Path $ruta
 }
