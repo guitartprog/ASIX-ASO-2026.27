@@ -42,3 +42,25 @@ He afegit un nou usuari al fitxer CSV mantenint els dos usuaris creats anteriorm
 
 
 Resultat: Ha detectat que en Pere i en Jordi ja existeixen i ha creat  únicament l'usuari Anna.
+
+## 8. Creació de la funció comprovar_ruta
+
+He creat la funció `comprovar_ruta` per comprovar si la ruta indicada al fitxer CSV existeix a Active Directory.
+
+També he modificat la funció `processar_csv` per comprovar la ruta abans de crear cada usuari.
+
+## 9. Prova amb una ruta existent
+
+He afegit un usuari al CSV amb una ruta existent a Active Directory.
+
+Carles,"OU=Administracio,OU=UO_Usuaris,OU=UO_MusicCloud,DC=musiccloud,DC=local"
+
+Resultat: S'ha creat correctament l'usuari Carles dins de l'OU Administracio.
+
+## 10. Prova amb una ruta inexistent
+
+He afegit un usuari al CSV amb una ruta que no existeix a Active Directory.
+
+Marta,"OU=Inventada,DC=musiccloud,DC=local"
+
+Resultat: Ha detectat que la ruta no existeix i ha creat l'usuari Marta dins del contenidor Users utilitzant la ruta per defecte.

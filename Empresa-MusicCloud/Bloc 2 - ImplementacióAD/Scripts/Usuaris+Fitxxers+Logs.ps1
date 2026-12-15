@@ -8,6 +8,10 @@ $ruta_usuaris = "CN=Users,DC=musiccloud,DC=local"
 $logs = "Logs\usuaris"
 
 
+function comprovar_fitxer{
+    
+}
+
 function comprovar_ruta{
     param(
         $ruta

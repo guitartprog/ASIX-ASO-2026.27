@@ -2,3 +2,5 @@ NOM,RUTA
 Pere,"CN=Users,DC=musiccloud,DC=local"
 Jordi,"CN=Users,DC=musiccloud,DC=local"
 Anna,"CN=Users,DC=musiccloud,DC=local"
+Carles,"OU=Administracio,OU=UO_Usuaris,OU=UO_MusicCloud,DC=musiccloud,DC=local"
+Marta,"OU=Inventada,DC=musiccloud,DC=local"
