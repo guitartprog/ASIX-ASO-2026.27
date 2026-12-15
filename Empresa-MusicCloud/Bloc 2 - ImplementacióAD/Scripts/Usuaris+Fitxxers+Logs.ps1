@@ -23,5 +23,9 @@ function comprovar_usuari {
 }
 
 function crear_usuari {
+
+}
+
+function processar_usuari {
     
 }
