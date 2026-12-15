@@ -18,6 +18,10 @@ function comprovar_fitxer {
 
 }
 
+function comprovar_ruta {
+    
+}
+
 function comprovar_usuari {
 
 }
