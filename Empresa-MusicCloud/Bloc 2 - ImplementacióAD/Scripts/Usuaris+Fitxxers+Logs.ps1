@@ -15,3 +15,5 @@ function crear_usuari {
 
     New-ADUser -Name $nom -Path $ruta
 }
+
+crear_usuari "Marc" $ruta_usuaris
