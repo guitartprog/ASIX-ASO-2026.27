@@ -27,5 +27,9 @@ function crear_usuari {
 }
 
 function processar_usuari {
+
+}
+
+function executar_script{
     
 }
