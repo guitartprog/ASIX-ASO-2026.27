@@ -27,3 +27,5 @@ function processar_csv {
         crear_usuari $nom $ruta
     }
 }
+
+processar_csv
