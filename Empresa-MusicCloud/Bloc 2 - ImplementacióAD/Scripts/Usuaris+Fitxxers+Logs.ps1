@@ -19,5 +19,9 @@ function comprovar_fitxer {
 }
 
 function comprovar_usuari {
+
+}
+
+function crear_usuari {
     
 }
