@@ -9,7 +9,17 @@ $logs = "Logs\usuaris"
 
 
 function comprovar_ruta{
-    
+    param(
+        $ruta
+    )
+
+    try {
+        Get-ADObject -Identity $ruta -ErrorAction Stop | Out-Null
+        return $ruta
+    }
+    catch {
+        return $ruta_usuaris
+    }
 }
 
 
