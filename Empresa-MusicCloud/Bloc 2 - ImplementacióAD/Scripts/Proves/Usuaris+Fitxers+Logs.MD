@@ -23,3 +23,22 @@ He afegit dos usuaris de prova al fitxer usuaris_a_crear.csv amb el següent con
 
 
 Resultat: ha creat els dos usuaris dins del contenidor Users a Active Directory, pero a el executar-lo 2 cops ha donat errors
+
+## 5. Creació de la funció comprovar_usuari
+
+He creat la funció `comprovar_usuari` per evitar que el script intenti crear usuaris que ja existeixen a Active Directory.
+
+També he modificat la funció `processar_csv` per tal que abans de crear cada usuari comprovi si ja existeix.
+
+## 6. Prova amb usuaris existents
+
+He tornat a executar el script amb el mateix fitxer CSV de la prova anterior per comprovar el funcionament de `comprovar_usuari`.
+
+Resultat: No s'ha colepsat i no ha sortit cap error.
+
+## 7. Prova amb usuaris existents i inexistents
+
+He afegit un nou usuari al fitxer CSV mantenint els dos usuaris creats anteriorment.
+
+
+Resultat: Ha detectat que en Pere i en Jordi ja existeixen i ha creat  únicament l'usuari Anna.
