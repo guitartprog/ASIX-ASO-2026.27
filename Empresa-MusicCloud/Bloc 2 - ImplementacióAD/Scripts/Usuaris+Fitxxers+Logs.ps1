@@ -20,5 +20,10 @@ function crear_usuari {
 
 
 function processar_csv {
-    
+    foreach ($fila in (Import-Csv $fitxer)) {
+        $nom = $fila.NOM
+        $ruta = $fila.RUTA
+
+        crear_usuari $nom $ruta
+    }
 }
