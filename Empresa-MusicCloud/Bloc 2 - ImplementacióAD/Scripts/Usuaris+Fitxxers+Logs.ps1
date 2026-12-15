@@ -15,5 +15,9 @@ function registrar_log {
 }
 
 function comprovar_fitxer {
+
+}
+
+function comprovar_usuari {
     
 }
