@@ -31,5 +31,7 @@ function processar_usuari {
 }
 
 function executar_script{
-    
+
 }
+
+executar_script
