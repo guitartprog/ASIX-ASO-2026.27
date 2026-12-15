@@ -3,3 +3,6 @@ param(
 )
 
 Import-Module ActiveDirectory
+
+$logs = "Logs\usuaris"
+
