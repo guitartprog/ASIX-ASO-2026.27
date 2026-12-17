@@ -93,3 +93,9 @@ Resultat: S'ha creat correctament la carpeta usuaris amb els tres fitxers .log, 
 He creat la funció registrar_log i he fet una prova amb els tres nivells de missatges INFO, WARN i ERR.
 Perimer resultat: s'han exeuctat el script i sortien els errors tant per terminal com per el fitxer.
 Resultat: S'han guardat correctament els missatges als fitxers corresponents sense mostrar res per consola.
+
+## 16d Incorporació de registrar_log a les funcions
+
+He incorporat la funció registrar_log a les diferents funcions del script i he repetit les proves anteriors.
+
+Resultat: S'han registrat correctament els missatges INFO, WARN i ERR als fitxers corresponents sense mostrar missatges per consola.

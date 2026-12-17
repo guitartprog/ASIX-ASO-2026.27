@@ -105,17 +105,23 @@ function crear_usuari {
 
 
 function processar_csv {
-    foreach ($fila in (Import-Csv $fitxer)) {
+    try {
+        $dades = Import-Csv $fitxer -ErrorAction Stop
+    }
+    catch {
+        registrar_log "ERR" "No s'ha pogut llegir el fitxer $fitxer. $_"
+        return
+    }
+
+    foreach ($fila in $dades) {
         $nom = $fila.NOM
         $ruta = $fila.RUTA
 
         $ruta = comprovar_ruta $ruta
 
-
         if (-not (comprovar_usuari $nom)) {
             crear_usuari $nom $ruta
         }
-
     }
 }
 
