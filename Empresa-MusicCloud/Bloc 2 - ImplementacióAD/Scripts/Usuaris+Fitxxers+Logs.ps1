@@ -20,6 +20,10 @@ function inicialitzar_logs {
     }
 }
 
+function registrar_log {
+    
+}
+
 
 function comprovar_fitxer{
     if (-not (Test-Path $fitxer -PathType Leaf)) {
