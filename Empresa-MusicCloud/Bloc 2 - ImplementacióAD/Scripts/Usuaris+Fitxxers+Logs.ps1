@@ -68,4 +68,13 @@ function processar_csv {
     }
 }
 
-processar_csv
+function executar_script {
+
+    if (-not (comprovar_fitxer)) {
+        return
+    }
+
+    processar_csv
+}
+
+executar_script
