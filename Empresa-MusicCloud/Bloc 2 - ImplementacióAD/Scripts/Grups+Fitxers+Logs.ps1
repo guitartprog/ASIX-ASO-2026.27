@@ -30,15 +30,12 @@ function registrar_log {
 
     switch ($nivell) {
         "INFO" {
-            Write-Information "$data [INFO] $missatge" -InformationAction Continue
             "$data [INFO] $missatge" | Out-File "$logs\crear_grups.log" -Append
         }
         "WARN" {
-            Write-Warning "$data [WARN] $missatge"
             "$data [WARN] $missatge" | Out-File "$logs\crear_grups.warn" -Append
         }
         "ERR" {
-            Write-Error "$data [ERR] $missatge" -ErrorAction Continue
             "$data [ERR] $missatge" | Out-File "$logs\crear_grups.err" -Append
         }
     }
