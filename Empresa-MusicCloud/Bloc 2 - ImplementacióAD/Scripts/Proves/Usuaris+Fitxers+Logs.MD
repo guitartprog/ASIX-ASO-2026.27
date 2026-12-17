@@ -64,3 +64,22 @@ He afegit un usuari al CSV amb una ruta que no existeix a Active Directory.
 Marta,"OU=Inventada,DC=musiccloud,DC=local"
 
 Resultat: Ha detectat que la ruta no existeix i ha creat l'usuari Marta dins del contenidor Users utilitzant la ruta per defecte.
+
+## 11. Creació de la funció comprovar_fitxer + Creació de la funció executar_script
+
+He creat la funció comprovar_fitxer per comprovar si existeix el fitxer CSV abans de processar-lo.
+
+He creat la funció executar_script per centralitzar l'execució del script, de la mateixa manera que vaig fer amb els scripts d'OU i grups. En cas que el fitxer no existeixi, finalitza l'execució mitjançant un return.
+
+## 12. Prova amb un fitxer CSV existent
+
+He executat el script amb el fitxer usuaris_a_crear.csv per comprovar que continua funcionant correctament.
+
+Resultat: Ha detectat que el fitxer existeix i ha executat la funció processar_csv correctament.
+
+## 13. Prova amb un fitxer CSV inexistent
+
+He modificat temporalment el nom del fitxer usuaris_a_crear.csv per inventat.csv dins del script.
+
+Resultat: Ha detectat que el fitxer no existeix i ha finalitzat l'execució del script sense intentar llegir el CSV ni mostrar errors per consola.
+
