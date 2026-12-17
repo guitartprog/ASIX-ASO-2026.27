@@ -90,3 +90,6 @@ He creat la funció inicialitzar_logs i l'he afegit a executar_script.
 Resultat: S'ha creat correctament la carpeta usuaris amb els tres fitxers .log, .warn i .err.
 
 ## 15. Creació de la funció registrar_log
+He creat la funció registrar_log i he fet una prova amb els tres nivells de missatges INFO, WARN i ERR.
+Perimer resultat: s'han exeuctat el script i sortien els errors tant per terminal com per el fitxer.
+Resultat: S'han guardat correctament els missatges als fitxers corresponents sense mostrar res per consola.
