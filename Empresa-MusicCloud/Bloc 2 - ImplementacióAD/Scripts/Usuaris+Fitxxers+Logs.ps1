@@ -21,7 +21,10 @@ function inicialitzar_logs {
 }
 
 function registrar_log {
-    
+    param(
+        $nivell,
+        $missatge
+    )
 }
 
 
