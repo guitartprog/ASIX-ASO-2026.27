@@ -117,6 +117,3 @@ function executar_script {
 
 executar_script
 
-registrar_log "INFO" "Prova de missatge informatiu."
-registrar_log "WARN" "Prova de missatge d'advertencia."
-registrar_log "ERR" "Prova de missatge d'error."
