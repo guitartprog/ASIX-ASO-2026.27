@@ -8,7 +8,7 @@ $ruta_usuaris = "CN=Users,DC=musiccloud,DC=local"
 $logs = "Logs\usuaris"
 
 function inicializar_logs {
-    
+
     New-Item -ItemType Directory -Path $logs -Force | Out-Null
 
     foreach ($ext in @("log", "warn", "err")) {
@@ -82,6 +82,8 @@ function processar_csv {
 }
 
 function executar_script {
+
+    inicialitzar_logs
 
     if (-not (comprovar_fitxer)) {
         return
