@@ -97,7 +97,7 @@ function crear_usuari {
         New-ADUser -Name $nom -Path $ruta -ErrorAction Stop
         registrar_log "INFO" "Usuari $nom creat correctament a $ruta."
     }
-    
+
     catch {
         registrar_log "ERR" "No s'ha pogut crear l'usuari $nom. $_"
     }
@@ -128,6 +128,8 @@ function executar_script {
     }
 
     processar_csv
+    
+    registrar_log "INFO" "Final de l'execucio."
 }
 
 executar_script
