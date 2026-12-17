@@ -99,3 +99,9 @@ Resultat: S'han guardat correctament els missatges als fitxers corresponents sen
 He incorporat la funció registrar_log a les diferents funcions del script i he repetit les proves anteriors.
 
 Resultat: S'han registrat correctament els missatges INFO, WARN i ERR als fitxers corresponents sense mostrar missatges per consola.
+
+## 17. Creació dels usuaris de MusicCloud
+
+He emplenat el fitxer usuaris_a_crear.csv amb tots els treballadors de MusicCloud i les seves rutes corresponents.
+
+Resultat: S'han creat correctament els 17 usuaris dins de les seves respectives OU.
