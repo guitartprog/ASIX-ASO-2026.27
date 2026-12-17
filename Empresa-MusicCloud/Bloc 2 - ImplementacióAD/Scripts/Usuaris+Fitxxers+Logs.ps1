@@ -63,6 +63,7 @@ function comprovar_ruta{
         return $ruta
     }
     catch {
+        registrar_log "WARN" "No s'ha pogut validar la ruta $ruta. S'utilitza la ruta per defecte."
         return $ruta_usuaris
     }
 }
