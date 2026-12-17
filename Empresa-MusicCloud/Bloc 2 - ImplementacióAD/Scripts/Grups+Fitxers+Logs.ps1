@@ -132,7 +132,7 @@ function executar_script {
     $dades = Import-Csv $fitxer
 
     processar_grups $dades
-    afeigir_membres $dades
+    afegir_membres $dades
     registrar_log "INFO" "Final de l'execucio."
 
 }
