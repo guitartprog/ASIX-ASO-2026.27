@@ -7,6 +7,10 @@ Import-Module ActiveDirectory
 $ruta_usuaris = "CN=Users,DC=musiccloud,DC=local"
 $logs = "Logs\usuaris"
 
+function inicializar_logs {
+    
+}
+
 
 function comprovar_fitxer{
     if (-not (Test-Path $fitxer -PathType Leaf)) {
