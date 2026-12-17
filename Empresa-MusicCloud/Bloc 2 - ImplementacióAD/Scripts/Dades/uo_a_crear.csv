@@ -21,3 +21,4 @@ Switches,"OU=DispositiusXarxa,OU=UO_Equips,OU=UO_MusicCloud,DC=musiccloud,DC=loc
 Firewalls,"OU=DispositiusXarxa,OU=UO_Equips,OU=UO_MusicCloud,DC=musiccloud,DC=local"
 NAS,"OU=Emmagatzematge,OU=UO_Equips,OU=UO_MusicCloud,DC=musiccloud,DC=local"
 SAI,"OU=Alimentacio,OU=UO_Equips,OU=UO_MusicCloud,DC=musiccloud,DC=local"
+Externs,"OU=UO_Usuaris,OU=UO_MusicCloud,DC=musiccloud,DC=local"
