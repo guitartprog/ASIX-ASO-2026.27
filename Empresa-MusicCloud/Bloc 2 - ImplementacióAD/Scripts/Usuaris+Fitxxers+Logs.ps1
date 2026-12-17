@@ -73,12 +73,18 @@ function comprovar_usuari {
     param(
         $nom
     )
+    try {
+        if (Get-ADUser -Filter "Name -eq '$nom'" -ErrorAction Stop) {
+            registrar_log "WARN" "L'usuari $nom ja existeix."
+            return $true
+        }
 
-    if (Get-ADUser -Filter "Name -eq '$nom'" -ErrorAction SilentlyContinue) {
+        return $false
+    }
+    catch {
+        registrar_log "ERR" "Error comprovant l'usuari $nom. $_"
         return $true
     }
-
-    return $false
 }
 
 function crear_usuari {
