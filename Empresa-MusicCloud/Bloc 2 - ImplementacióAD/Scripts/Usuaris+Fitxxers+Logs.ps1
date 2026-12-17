@@ -7,7 +7,7 @@ Import-Module ActiveDirectory
 $ruta_usuaris = "CN=Users,DC=musiccloud,DC=local"
 $logs = "Logs\usuaris"
 
-function inicializar_logs {
+function inicialitzar_logs {
 
     New-Item -ItemType Directory -Path $logs -Force | Out-Null
 
