@@ -9,7 +9,11 @@ $logs = "Logs\usuaris"
 
 
 function comprovar_fitxer{
-    
+    if (-not (Test-Path $fitxer -PathType Leaf)) {
+        return $false
+    }
+
+    return $true
 }
 
 function comprovar_ruta{
