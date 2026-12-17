@@ -9,6 +9,15 @@ $logs = "Logs\usuaris"
 
 function inicializar_logs {
     
+    New-Item -ItemType Directory -Path $logs -Force | Out-Null
+
+    foreach ($ext in @("log", "warn", "err")) {
+        $fitxer_log = "$logs\crear_usuaris.$ext"
+
+        if (-not (Test-Path $fitxer_log)) {
+            New-Item -ItemType File -Path $fitxer_log | Out-Null
+        }
+    }
 }
 
 
