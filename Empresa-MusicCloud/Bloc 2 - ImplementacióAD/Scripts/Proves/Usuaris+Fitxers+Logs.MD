@@ -83,3 +83,8 @@ He modificat temporalment el nom del fitxer usuaris_a_crear.csv per inventat.csv
 
 Resultat: Ha detectat que el fitxer no existeix i ha finalitzat l'execució del script sense intentar llegir el CSV ni mostrar errors per consola.
 
+## 14. Creació de la funció inicialitzar_logs
+
+He creat la funció inicialitzar_logs i l'he afegit a executar_script.
+
+Resultat: S'ha creat correctament la carpeta usuaris amb els tres fitxers .log, .warn i .err.
