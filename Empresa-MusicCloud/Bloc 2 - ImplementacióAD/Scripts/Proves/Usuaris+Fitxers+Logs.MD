@@ -88,3 +88,5 @@ Resultat: Ha detectat que el fitxer no existeix i ha finalitzat l'execució del 
 He creat la funció inicialitzar_logs i l'he afegit a executar_script.
 
 Resultat: S'ha creat correctament la carpeta usuaris amb els tres fitxers .log, .warn i .err.
+
+## 15. Creació de la funció registrar_log
